@@ -66,8 +66,8 @@ the datastore in the [MockBindingProvider](mock-binding-project/impl/src/main/ja
  // Create data
  Cont data = new ContBuilder().setL("example string").build();
 
- // Create InstanceIdentifier for Cont container
- InstanceIdentifier<Cont> instanceIdentifier = InstanceIdentifier.create(Cont.class);
+ // Create DataObjectIdentifier for Cont container
+ DataObjectIdentifier<Cont> instanceIdentifier = DataObjectIdentifier.builder(Cont.class).build();
 
  // Put data to datastore and commit them
  tx.put(LogicalDatastoreType.CONFIGURATION, instanceIdentifier, data);
@@ -107,7 +107,7 @@ Add the dependency and rebuild the project:
  <dependency>
      <groupId>org.opendaylight.netconf</groupId>
      <artifactId>odl-restconf-nb</artifactId>
-     <version>8.0.7</version>
+     <version>12.0.2</version>
      <classifier>features</classifier>
      <type>xml</type>
      <scope>runtime</scope>
@@ -130,7 +130,7 @@ or use the header `Authorization`with the value `Basic YWRtaW46YWRtaW4=`
 To write data to the datastore, execute the request:
 
  ```http
- POST http://127.0.0.1:8181/rests/data/
+ POST http://127.0.0.1:8182/restconf/data/
  ```
 
 With payload:
@@ -146,13 +146,13 @@ With payload:
 To read data from the datastore, execute the request:
 
  ```http
- GET http://127.0.0.1:8181/rests/data?content=config
+ GET http://127.0.0.1:8182/restconf/data?content=config
  ```
 
 Or for direct targeting of the container `Cont`:
 
  ```http
- GET http://127.0.0.1:8181/rests/data/example:cont?content=config
+ GET http://127.0.0.1:8182/restconf/data/example:cont?content=config
  ```
 
 ## Next Steps
